@@ -1,0 +1,27 @@
+# E0: deliberately naive baseline. Every later experiment changes one thing from this.
+run_id: e0_baseline
+
+corpus:
+  docs_dir: data/stripe_docs
+
+chunking:
+  strategy: recursive        # E1 will try heading-aware
+  chunk_size: 1000           # characters
+  chunk_overlap: 150
+
+embeddings:
+  model: gemini-embedding-001
+
+vectorstore:
+  collection: stripe_docs_e0
+
+retrieval:
+  strategy: similarity       # E3 will try hybrid BM25 + vector with RRF
+  k: 4
+
+generation:
+  model: gemini-3.5-flash-lite
+
+eval:
+  golden_set: evals/golden.jsonl
+  repeats: 3                 # model ignores temperature, so average 3 runs

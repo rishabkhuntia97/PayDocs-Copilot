@@ -1,0 +1,8 @@
+services:
+  qdrant:
+    # Pinned: langchain-qdrant needs qdrant-client 1.15.x, which supports server 1.15–1.16.
+    image: qdrant/qdrant:v1.15.5
+    ports:
+      - "6333:6333"   # REST API + dashboard at http://localhost:6333/dashboard
+    volumes:
+      - ./data/qdrant_storage:/qdrant/storage
