@@ -1,0 +1,25 @@
+[project]
+name = "paydocs-copilot"
+version = "0.1.0"
+description = "A cited, evaluated Q&A assistant over payments documentation."
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "python-dotenv",
+    "pyyaml",
+    "langchain-core",
+    "langchain-text-splitters",
+    "langchain-google-genai",
+    "langchain-qdrant",
+    "qdrant-client>=1.15.1,<1.16",   # must match the Qdrant server in docker-compose.yml
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["paydocs"]

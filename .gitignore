@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# downloaded Stripe docs (their content; regenerate with scripts/fetch_stripe_docs.py)
+data/stripe_docs/
+# Qdrant database files
+data/qdrant_storage/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# notebooks / editors
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+# chunk previews (contain Stripe text)
+data/chunks_*.jsonl
